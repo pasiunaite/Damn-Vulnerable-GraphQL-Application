@@ -8,6 +8,6 @@ def test_check_batch_disabled():
             __typename
         }
     """
-    r = requests.post(GRAPHIQL_URL, verify=False, allow_redirects=True, timeout=4, json=[{"query":query}])
+    r = requests.post(GRAPHIQL_URL, verify=True, allow_redirects=True, timeout=4, json=[{"query":query}])
     assert not isinstance(r.json(), list)
     assert r.json()['errors'][0]['message'] == 'Batch GraphQL requests are not enabled.'

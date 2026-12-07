@@ -147,7 +147,7 @@ class OverriddenView(GraphQLView):
         except HttpQueryError as e:
             return Response(
                 self.encode({
-                    'errors': [self.format_error(e)]
+                    'errors': [{'message': str(e.message)}]
                 }),
                 status=e.status_code,
                 headers=e.headers,

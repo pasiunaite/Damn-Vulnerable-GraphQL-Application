@@ -2,6 +2,7 @@ import base64
 import uuid
 import os
 from config import WEB_UPLOADDIR
+from app import app
 from jwt import decode
 from core.models import ServerMode
 
@@ -18,7 +19,7 @@ def decode_base64(text):
   return base64.b64decode(text).decode('utf-8')
 
 def get_identity(token):
-  return decode(token, options={"verify_signature":False, "verify_exp":False}).get('identity')
+  return decode(token, app.config["JWT_SECRET_KEY"], algorithms=["HS256"], options={"verify_exp":False}).get('identity')
 
 def save_file(filename, text):
   try:

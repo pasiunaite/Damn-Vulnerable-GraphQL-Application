@@ -16,7 +16,7 @@ def generate_id():
 
 def graph_query(url, query=None, operation="query", headers={}):
     return requests.post(url,
-                            verify=False,
+                            verify=True,
                             allow_redirects=True,
                             timeout=30,
                             headers=headers,
