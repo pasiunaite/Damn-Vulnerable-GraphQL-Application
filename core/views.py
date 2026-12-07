@@ -392,7 +392,7 @@ class Query(graphene.ObjectType):
 @app.route('/')
 def index():
   resp = make_response(render_template('index.html'))
-  resp.set_cookie("env", "graphiql:disable")
+  resp.set_cookie("env", "graphiql:disable", httponly=True, secure=True)
   return resp
 
 @app.route('/about')

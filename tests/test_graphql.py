@@ -8,5 +8,5 @@ def test_check_batch_enabled():
             __typename
         }
     """
-    r = requests.post(GRAPHQL_URL, verify=False, allow_redirects=True, timeout=4, json=[{"query":query}])
+    r = requests.post(GRAPHQL_URL, verify=True, allow_redirects=True, timeout=4, json=[{"query":query}])
     assert isinstance(r.json(), list)
